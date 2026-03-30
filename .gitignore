@@ -1,0 +1,36 @@
+# Claude Code files
+CLAUDE.md
+.claude/
+
+# Model files (generated — run train_model.py to recreate)
+model.pkl
+vectorizer.pkl
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+env/
+.env/
+.venv/
+
+# macOS system files
+.DS_Store
+.AppleDouble
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# Logs
+*.log

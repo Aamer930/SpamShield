@@ -1,0 +1,72 @@
+=====================================================
+ SPAM DETECTOR AI — TEST EXAMPLES
+=====================================================
+Copy any message below and paste it into the web app
+at: http://127.0.0.1:5000
+=====================================================
+
+
+----- SPAM EXAMPLES (should show red ⚠️ SPAM) -----
+
+1.
+Congratulations! You've won a £1000 prize. Call 08001234567 now to claim your reward. Limited time offer!
+
+2.
+URGENT! You have won a FREE holiday to Spain! Text WIN to 85023 to claim. Reply STOP to opt out.
+
+3.
+FREE entry! 2 a wkly comp to win FA Cup final tkts 21st May. Text FA to 87121. T&C apply.
+
+4.
+Your mobile number has been selected to receive a £500 Tesco gift card. To claim call 09061743386.
+
+5.
+Dear Winner! You have been chosen to receive a Nokia 3650 phone. Call 09064012160 to claim now!
+
+6.
+SIX chances to win CASH! From 100 to 20,000 pounds. Text CSH11 to 87575. Cost 150p/day, 6 days.
+
+7.
+Exclusive deal for you! Get a FREE iPhone 15 by clicking the link below. Offer expires tonight!
+
+8.
+You are a WINNER! Claim your £2000 cash prize now. Call 0800-FREEMONEY or reply YES to this message.
+
+
+----- HAM EXAMPLES (should show green ✅ NOT SPAM) -----
+
+1.
+Hey, are you free for lunch tomorrow? Let me know what time works for you.
+
+2.
+Can you send me the notes from today's class? I missed the last part of the lecture.
+
+3.
+Your package has been delivered to your front door. Thank you for shopping with us.
+
+4.
+Hi, just wanted to remind you about our meeting at 3pm today. See you there!
+
+5.
+I'll be home late tonight. Can you please pick up some milk on your way back?
+
+6.
+The project deadline has been moved to Friday. Please submit your files by 5pm.
+
+7.
+Happy birthday! Hope you have a wonderful day with your family and friends.
+
+8.
+Thanks for your email. I will get back to you within 2 business days.
+
+
+=====================================================
+ EXPECTED RESULTS SUMMARY
+=====================================================
+
+Spam examples  → Should all show: ⚠️ SPAM   (red box)
+Ham examples   → Should all show: ✅ NOT SPAM (green box)
+
+Model accuracy: ~96.23%
+(A small number of predictions may differ — that is normal)
+=====================================================

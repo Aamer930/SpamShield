@@ -1,0 +1,183 @@
+/* ============================================================
+   style.css — Styling for the Spam Detector AI web page
+
+   LAYOUT:
+   - Everything is centered in a card on a light gray background
+   - Result box turns RED for spam, GREEN for not spam
+   - Clean and simple — easy to read and present
+============================================================ */
+
+/* --- Global Reset & Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Makes width/height include padding */
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif; /* Clean, modern font */
+    background-color: #f0f2f5;                  /* Light gray background */
+    color: #333;                                 /* Dark gray text */
+    min-height: 100vh;                           /* Full screen height */
+    padding: 30px 15px;                          /* Space around content */
+}
+
+/* --- Main Container (centers everything on the page) --- */
+.container {
+    max-width: 700px;        /* Not too wide — easier to read */
+    margin: 0 auto;          /* Center horizontally */
+}
+
+/* --- Page Header --- */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2.2rem;
+    color: #2c3e50;          /* Dark navy color */
+    margin-bottom: 10px;
+}
+
+.header .subtitle {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+.header .based-on {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.header .based-on a {
+    color: #3498db;          /* Blue link color */
+    text-decoration: none;
+}
+
+.header .based-on a:hover {
+    text-decoration: underline;
+}
+
+/* --- Form Card (white box containing the textarea and button) --- */
+.form-card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); /* Soft shadow */
+    margin-bottom: 25px;
+}
+
+.form-label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 12px;
+}
+
+/* --- Textarea (where users type their message) --- */
+.text-input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: #333;
+    resize: vertical;        /* Let users resize vertically if they want */
+    line-height: 1.6;
+    transition: border-color 0.2s; /* Smooth border color change on focus */
+}
+
+/* Highlight the textarea when user clicks on it */
+.text-input:focus {
+    outline: none;
+    border-color: #3498db;   /* Blue border when active */
+}
+
+/* --- Submit Button --- */
+.btn-check {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+    background-color: #3498db;  /* Blue button */
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;             /* Show pointer cursor on hover */
+    transition: background-color 0.2s;
+}
+
+.btn-check:hover {
+    background-color: #2980b9;  /* Darker blue on hover */
+}
+
+.btn-check:active {
+    background-color: #1f6da8;  /* Even darker when clicking */
+}
+
+/* ============================================================
+   RESULT BOX
+   - Changes color based on the result
+   - .result-spam = RED for spam
+   - .result-ham  = GREEN for not spam
+============================================================ */
+
+.result-card {
+    border-radius: 12px;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+    text-align: center;
+    border-left: 6px solid;     /* Thick colored left border accent */
+}
+
+/* RED styling for SPAM */
+.result-spam {
+    background-color: #fdecea;  /* Light red background */
+    border-color: #e74c3c;      /* Red left border */
+    color: #c0392b;             /* Dark red text */
+}
+
+/* GREEN styling for NOT SPAM */
+.result-ham {
+    background-color: #eafaf1;  /* Light green background */
+    border-color: #2ecc71;      /* Green left border */
+    color: #1a7a42;             /* Dark green text */
+}
+
+/* Big result label (SPAM / NOT SPAM) */
+.result-label {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Confidence percentage line */
+.result-confidence {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    opacity: 0.85;
+}
+
+/* Short explanation text below the label */
+.result-message {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    opacity: 0.8;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* --- Footer --- */
+.footer {
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.85rem;
+    color: #aaa;
+}

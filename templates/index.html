@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- =====================================================
+         index.html — The main (and only) web page
+
+         This page has:
+           1. A text area where users paste their email
+           2. A "Check Email" button to submit
+           3. A result box that shows SPAM or NOT SPAM
+              (only appears after the user submits)
+    ====================================================== -->
+
+    <meta charset="UTF-8">
+    <!-- Makes the page look good on mobile phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Detector AI</title>
+
+    <!-- Link to our CSS file for styling -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- url_for() is a Flask helper that creates the correct path to the file -->
+</head>
+
+<body>
+
+    <!-- ===================================================
+         MAIN CONTAINER — everything is centered inside here
+    ==================================================== -->
+    <div class="container">
+
+        <!-- Page Header -->
+        <div class="header">
+            <h1>Spam Detector AI</h1>
+            <p class="subtitle">
+                Paste any email or message below and our AI will tell you
+                if it's <strong>Spam</strong> or <strong>Not Spam</strong>.
+            </p>
+        </div>
+
+        <!-- ===============================================
+             THE FORM — where users type their email
+             action="/" sends the data to the Flask app
+             method="POST" means we're SENDING data (not just viewing)
+        ================================================ -->
+        <form action="/" method="POST" class="form-card">
+
+            <label for="email_text" class="form-label">
+                Enter your email or message:
+            </label>
+
+            <!-- Textarea for user input -->
+            <!-- name="email_text" MUST match what app.py looks for -->
+            <textarea
+                id="email_text"
+                name="email_text"
+                class="text-input"
+                rows="8"
+                placeholder="Paste your email or message here...
+
+Example of SPAM:
+Congratulations! You've won a £1000 prize! Call 08001234567 now to claim your reward. Limited time offer!
+
+Example of NOT SPAM:
+Hey, are you free for lunch tomorrow? Let me know what time works for you."
+            >{{ user_input }}</textarea>
+            <!-- {{ user_input }} keeps the user's text visible after submitting -->
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-check">
+                Check Email
+            </button>
+
+        </form>
+
+
+        <!-- ===============================================
+             RESULT BOX — only shows when there is a result
+
+             In Flask templates, "if result" means:
+             "Only show this section if the variable 'result' has a value"
+             (It will be None on the first visit, so nothing shows)
+        ================================================ -->
+        {% if result %}
+        <div class="result-card {{ 'result-spam' if result == 'SPAM' else 'result-ham' }}">
+
+            <!-- Big label: SPAM or NOT SPAM -->
+            <div class="result-label">
+                {% if result == 'SPAM' %}
+                    ⚠️ SPAM
+                {% else %}
+                    ✅ NOT SPAM
+                {% endif %}
+            </div>
+
+            <!-- Confidence percentage -->
+            <div class="result-confidence">
+                Confidence: <strong>{{ confidence }}%</strong>
+            </div>
+
+            <!-- Short explanation for the user -->
+            {% if result == 'SPAM' %}
+                <p class="result-message">
+                    This message looks like spam! Be careful — do not click any links
+                    or share personal information.
+                </p>
+            {% else %}
+                <p class="result-message">
+                    This message appears to be safe (not spam).
+                </p>
+            {% endif %}
+
+        </div>
+        {% endif %}
+        <!-- End of result section -->
+
+
+        <!-- ===============================================
+             FOOTER — simple info at the bottom
+        ================================================ -->
+        <div class="footer">
+            <p>
+                Powered by <strong>Naive Bayes</strong> +
+                <strong>TF-IDF</strong> &mdash; Built with Flask &amp; scikit-learn
+            </p>
+            <p>
+                Ahmed Aamer &mdash;
+                Arab Academy for Science, Technology &amp; Maritime Transport &mdash;
+                CS / Cybersecurity
+            </p>
+        </div>
+
+    </div><!-- end .container -->
+
+</body>
+</html>
